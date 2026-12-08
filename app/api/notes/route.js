@@ -14,11 +14,16 @@ export async function GET() {
     });
 
     return NextResponse.json({notes});
-  } catch (error) {
+    } catch (error) {
     console.error("GET error:", error);
-    return NextResponse.json({message: "Could not load notes."}, {status: 500});
-  }
-}
+    return NextResponse.json(
+      { 
+        message: error.message || "Error", 
+        stack: error.stack 
+      },
+      { status: 500 }
+    );
+  }}
 
 // 2. CREATE A NEW NOTE
 export async function POST(request) {
