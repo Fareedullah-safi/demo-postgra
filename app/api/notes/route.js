@@ -40,7 +40,7 @@ export async function GET() {
 
     return NextResponse.json({notes: result.rows});
   } catch (error) {
-    console.error("GET /api/notes failed:", error.message);
+    console.error("GET /api/notes failed:", error);
 
     return NextResponse.json(
       {message: "Could not load notes. Check the database setup."},
@@ -70,7 +70,7 @@ export async function POST(request) {
 
     return NextResponse.json({note: result.rows[0]}, {status: 201});
   } catch (error) {
-    console.error("POST /api/notes failed:", error.message);
+    console.error("POST /api/notes failed:", error);
 
     return NextResponse.json(
       {message: "Could not save the note. Check the database setup."},
