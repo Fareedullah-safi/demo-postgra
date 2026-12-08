@@ -8,9 +8,9 @@ datasource db {
 }
 
 model Note {
-  id        Int      @id @default(autoincrement())
+  id        BigInt   @id @default(autoincrement())
   text      String   @db.VarChar(240)
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   @@map("notes")
 }
